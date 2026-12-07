@@ -27,6 +27,7 @@ class SearchOrganicResult(TypedDict, total=False):
     original_link: str
     title: str
     description: str
+    outline: list[str]
     extensions: list[Any]
     rank: int
 
@@ -59,6 +60,9 @@ class SearchParameters(TypedDict, total=False):
 class SearchResponse(TypedDict, total=False):
     """The upstream search document.
 
+    The result list arrives as ``organic`` or as ``search_results``; read
+    whichever is present.
+
     On a scrape failure the API still answers 200 with ``status: "failed"``,
     a ``message`` and optionally ``status_code`` and ``task_id``.
     """
@@ -66,6 +70,7 @@ class SearchResponse(TypedDict, total=False):
     status: str
     url: str
     organic: list[SearchOrganicResult]
+    search_results: list[SearchOrganicResult]
     top_stories: list[SearchTopStory]
     people_also_ask: list[SearchPeopleAlsoAsk]
     related_searches: list[SearchRelatedSearch]
