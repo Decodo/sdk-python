@@ -24,11 +24,11 @@ class SearchRequest(TypedDict, total=False):
 
 class SearchOrganicResult(TypedDict, total=False):
     link: str
-    original_link: str
+    original_link: str  # Only in the legacy organic response, never with search_results.
     title: str
     description: str
     outline: list[str]
-    extensions: list[Any]
+    extensions: list[Any]  # Only in the legacy organic response, never with search_results.
     rank: int
 
 
@@ -42,12 +42,12 @@ class SearchTopStory(TypedDict, total=False):
 
 class SearchPeopleAlsoAsk(TypedDict, total=False):
     question: str
-    link: str
+    link: str  # Only in the legacy organic response, never with search_results.
 
 
 class SearchRelatedSearch(TypedDict, total=False):
     query: str
-    link: str
+    link: str  # Only in the legacy organic response, never with search_results.
 
 
 class SearchParameters(TypedDict, total=False):
@@ -71,10 +71,10 @@ class SearchResponse(TypedDict, total=False):
     url: str
     organic: list[SearchOrganicResult]
     search_results: list[SearchOrganicResult]
-    top_stories: list[SearchTopStory]
+    top_stories: list[SearchTopStory]  # Only in the legacy organic response, never with search_results.
     people_also_ask: list[SearchPeopleAlsoAsk]
     related_searches: list[SearchRelatedSearch]
-    answer_box: dict[str, Any]
+    answer_box: dict[str, Any]  # Only in the legacy organic response, never with search_results.
     search_parameters: SearchParameters
     status_code: int
     message: str
