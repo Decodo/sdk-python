@@ -14,6 +14,8 @@ from .shared import (
 )
 from .types import WebScrapingApiIR
 
+_BATCH_LIST_FIELDS = ("url", "query", "prompt")
+
 
 def _json_schema_type_to_python(schema: dict[str, Any]) -> str:
     if "const" in schema:
@@ -136,7 +138,7 @@ def _get_targets_file_contents(api: WebScrapingApiIR) -> str:
                     lines.append(f"    {field_name}: {python_type} | None = None")
         lines.append("")
 
-    # Emit per-target batch Params classes (url/query become list[str])
+    # Emit per-target batch Params classes (url/query/prompt become list[str])
     for target_key, target in api["targets"].items():
         batch_type_name = _batch_class_name(target_key)
         member = to_enum_member_name(target_key)
@@ -149,7 +151,7 @@ def _get_targets_file_contents(api: WebScrapingApiIR) -> str:
         if params:
             for param_key, param_schema in params.items():
                 field_name = _sanitize_field_name(param_key)
-                if param_key in ("url", "query"):
+                if param_key in _BATCH_LIST_FIELDS:
                     python_type = "list[str]"
                 else:
                     python_type = _json_schema_type_to_python(param_schema)
@@ -170,6 +172,8 @@ def _get_targets_file_contents(api: WebScrapingApiIR) -> str:
         lines.append(f"    Target.{member}.value: {{")
         lines.append(f'        "group": {json.dumps(target["group"])},')
         lines.append(f'        "response_format": {json.dumps(target["response_format"])},')
+        if target.get("async_only"):
+            lines.append('        "async_only": True,')
         lines.append(f'        "parameters": [{params_list}],')
         lines.append("    },")
     lines.append("}")

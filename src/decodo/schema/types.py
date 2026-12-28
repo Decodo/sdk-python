@@ -8,12 +8,14 @@ from typing_extensions import NotRequired, Required, TypedDict
 class TargetMeta(TypedDict):
     group: str
     response_format: str
+    async_only: NotRequired[bool]
     parameters: list[str]
 
 
 class IrTarget(TypedDict):
     group: str
     response_format: str
+    async_only: NotRequired[bool]
     parameter_schema: dict[str, Any]
 
 

@@ -352,6 +352,17 @@ print(result)
 
 `get_status` returns `pending`, `done`, or `faulted`.
 
+Some targets are async only: the API refuses them on `scrape` with a 400, so create them with `scrape_async` or `scrape_batch`. `Target.BingAiMode` is one of them, and `BundledSchema.shared.get_target_meta(target)` has `async_only: True` for each:
+
+```python
+task = client.web_scraping_api.scrape_async(
+    BingAiModeParams(
+        prompt="What are the top three dog breeds?",
+        parse=True,
+    )
+)
+```
+
 ### Batch scrape
 
 Send multiple inputs in a single request. Batch calls use the batch variant of the target's parameter class, where the primary input accepts a list:
@@ -401,6 +412,17 @@ for task in batch["queries"]:
     result = client.web_scraping_api.get_results(task_id)
 
     print(result)
+```
+
+`url`, `query` and `prompt` take a list in a batch class, and each value becomes its own task. A prompt target such as `Target.BingAiMode` takes its prompts the same way:
+
+```python
+batch = client.web_scraping_api.scrape_batch(
+    BingAiModeBatchParams(
+        prompt=["What is the capital of Lithuania?", "Who wrote Dune?"],
+        parse=True,
+    )
+)
 ```
 
 ## Data API: search, map and crawl
@@ -606,11 +628,12 @@ Each target accepts one primary input parameter (`url`, `query`, `product_id`, o
 
 ### AI tools
 
-| Target                | Parameter class      | Description                      | Example input                                 |
-| --------------------- | -------------------- | -------------------------------- | --------------------------------------------- |
-| `Target.Chatgpt`      | `ChatgptParams`      | ChatGPT response for a prompt    | `prompt="What are the top three dog breeds?"` |
-| `Target.Gemini`       | `GeminiParams`       | Gemini response for a prompt     | `prompt="What are the top three dog breeds?"` |
-| `Target.GoogleAiMode` | `GoogleAiModeParams` | Google AI Mode response          | `query="What are the top three dog breeds?"`  |
+| Target                | Parameter class      | Description                                                         | Example input                                 |
+| --------------------- | -------------------- | ------------------------------------------------------------------- | --------------------------------------------- |
+| `Target.Chatgpt`      | `ChatgptParams`      | ChatGPT response for a prompt                                       | `prompt="What are the top three dog breeds?"` |
+| `Target.Gemini`       | `GeminiParams`       | Gemini response for a prompt                                        | `prompt="What are the top three dog breeds?"` |
+| `Target.BingAiMode`   | `BingAiModeParams`   | Bing AI Mode response for a prompt (async only, use `scrape_async`) | `prompt="What are the top three dog breeds?"` |
+| `Target.GoogleAiMode` | `GoogleAiModeParams` | Google AI Mode response                                             | `query="What are the top three dog breeds?"`  |
 
 ### Other
 
