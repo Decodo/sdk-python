@@ -29,3 +29,27 @@ class TestBuildTargetMeta:
             "response_format": "json",
             "parameters": ["query", "parse"],
         }
+
+    def test_marks_a_target_the_ir_flags_as_async_only(self) -> None:
+        targets: dict[str, IrTarget] = {
+            "bing_ai_mode": IrTarget(
+                group="AI Tools",
+                response_format="json",
+                async_only=True,
+                parameter_schema={
+                    "type": "object",
+                    "properties": {
+                        "target": {"type": "string", "const": "bing_ai_mode"},
+                        "prompt": {"type": "string"},
+                    },
+                    "required": ["target"],
+                },
+            )
+        }
+
+        assert build_target_meta(targets)["bing_ai_mode"] == {
+            "group": "AI Tools",
+            "response_format": "json",
+            "async_only": True,
+            "parameters": ["prompt"],
+        }

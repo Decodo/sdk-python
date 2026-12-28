@@ -29,6 +29,7 @@ class Target(StrEnum):
     Universal = "universal"
     Chatgpt = "chatgpt"
     Gemini = "gemini"
+    BingAiMode = "bing_ai_mode"
     Bbb = "bbb"
     Autotrader = "autotrader"
     Mobile = "mobile"

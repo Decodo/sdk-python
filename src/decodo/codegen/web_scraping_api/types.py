@@ -1,11 +1,14 @@
 from __future__ import annotations
 
-from typing import Any, TypedDict
+from typing import Any
+
+from typing_extensions import NotRequired, TypedDict
 
 
 class IRTarget(TypedDict):
     group: str
     response_format: str
+    async_only: NotRequired[bool]
     parameter_schema: dict[str, Any]
 
 

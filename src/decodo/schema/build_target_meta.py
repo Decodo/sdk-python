@@ -19,5 +19,7 @@ def build_target_meta(targets: dict[str, IrTarget]) -> dict[str, TargetMeta]:
             response_format=target["response_format"],
             parameters=_get_target_parameter_keys(target["parameter_schema"]),
         )
+        if target.get("async_only"):
+            meta[target_key]["async_only"] = True
 
     return meta
